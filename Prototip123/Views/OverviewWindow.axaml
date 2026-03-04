@@ -1,0 +1,92 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Prototip123.ViewModels"
+        x:Class="Prototip123.OverviewWindow"
+        Title="Prototip · Обзор"
+        Width="1000"
+        Height="600"
+        x:DataType="vm:OverviewScreenViewModel">
+
+    <Grid Background="#0D1017">
+        <StackPanel Spacing="16">
+            <TextBlock Text="{Binding Greeting}"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Foreground="#F4F5FC"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Border Background="#181B23" CornerRadius="8" Padding="12" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Досок"
+                                   Foreground="#7D8197"
+                                   FontSize="11"/>
+                        <TextBlock Text="{Binding TotalBoards}"
+                                   Foreground="#F4F5FC"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#181B23" CornerRadius="8" Padding="12" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Активные"
+                                   Foreground="#7D8197"
+                                   FontSize="11"/>
+                        <TextBlock Text="{Binding ActiveBoards}"
+                                   Foreground="#F4F5FC"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#181B23" CornerRadius="8" Padding="12" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Мои задачи"
+                                   Foreground="#7D8197"
+                                   FontSize="11"/>
+                        <TextBlock Text="{Binding MyItemsCount}"
+                                   Foreground="#F4F5FC"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <TextBlock Text="Последние доски"
+                       Foreground="#F4F5FC"
+                       FontSize="16"
+                       Margin="0,12,0,4"/>
+
+            <ItemsControl ItemsSource="{Binding RecentBoards}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#181B23"
+                                CornerRadius="8"
+                                Padding="10"
+                                Margin="0,0,0,8">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Title}"
+                                           Foreground="#F4F5FC"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Summary}"
+                                           Foreground="#9AA0B7"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button Content="Перейти ко всем доскам"
+                    Command="{Binding OpenBoardsCommand}"
+                    HorizontalAlignment="Left"
+                    Background="#3F8CFF"
+                    Foreground="White"
+                    Padding="10,6"
+                    BorderThickness="0"
+                    CornerRadius="4"/>
+        </StackPanel>
+    </Grid>
+</Window>

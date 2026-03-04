@@ -1,0 +1,196 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Prototip123.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="900"
+        d:DesignHeight="540"
+        x:Class="Prototip123.SignInWindow"
+        Title="Prototip · Вход"
+        x:DataType="vm:SignInViewModel"
+        CanResize="False">
+
+    <Grid ColumnDefinitions="320,*"
+          Background="#0D1017">
+
+        
+        <Border Grid.Column="0"
+                Background="#10131C"
+                Padding="32">
+            <StackPanel Spacing="24">
+
+                
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Prototip"
+                               FontSize="22"
+                               FontWeight="SemiBold"
+                               Foreground="#F4F5FC"/>
+                    <TextBlock Text="Рабочее пространство команды"
+                               FontSize="12"
+                               Foreground="#7D8197"/>
+                </StackPanel>
+
+                
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Вход в аккаунт"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#F4F5FC"/>
+                    <TextBlock Text="Используйте корпоративную почту и тестовый пароль"
+                               FontSize="11"
+                               Foreground="#7D8197"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                
+                <StackPanel Spacing="14">
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Email"
+                                   FontSize="12"
+                                   Foreground="#C2C6DD"/>
+                        <TextBox Text="{Binding Email}"
+                                 Watermark="user@team.io"
+                                 CornerRadius="4"
+                                 Padding="8"
+                                 Background="#171A24"
+                                 Foreground="#F4F5FC"
+                                 BorderBrush="#252A3A"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Пароль"
+                                   FontSize="12"
+                                   Foreground="#C2C6DD"/>
+                        <TextBox Text="{Binding Secret}"
+                                 PasswordChar="•"
+                                 CornerRadius="4"
+                                 Padding="8"
+                                 Background="#171A24"
+                                 Foreground="#F4F5FC"
+                                 BorderBrush="#252A3A"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding Hint}"
+                               Foreground="#F38B82"
+                               FontSize="11"
+                               TextWrapping="Wrap"/>
+
+                    <Button Content="Продолжить"
+                            Command="{Binding SignInCommand}"
+                            Background="#3F8CFF"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="10"
+                            CornerRadius="4"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            HorizontalAlignment="Stretch"/>
+
+                    <ProgressBar IsIndeterminate="True"
+                                 Height="3"
+                                 IsVisible="{Binding IsBusy}"
+                                 Foreground="#3F8CFF"/>
+                </StackPanel>
+
+                
+                <StackPanel Spacing="2" Margin="0,10,0,0">
+                    <TextBlock Text="Тестовые входы"
+                               FontSize="11"
+                               Foreground="#7D8197"/>
+                    <TextBlock Text="ivanova@team.io / 123"
+                               FontSize="11"
+                               Foreground="#A4A9C4"/>
+                    <TextBlock Text="sidorov@team.io / 123"
+                               FontSize="11"
+                               Foreground="#A4A9C4"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        
+        <Grid Grid.Column="1"
+              Background="#0D111C">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            
+            <StackPanel Grid.Row="0"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="8">
+                <TextBlock Text="Новый рабочий день"
+                           Foreground="#8C92B0"
+                           FontSize="11"/>
+            </StackPanel>
+
+            
+            <Border Grid.Row="1"
+                    Background="#111625"
+                    CornerRadius="12"
+                    Padding="24"
+                    BorderBrush="#20263A"
+                    BorderThickness="1">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Следите за потоками задач"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#F4F5FC"/>
+
+                    <TextBlock Text="Доски, задачи и участники команды — всё в одном месте. После входа вы увидите обзор досок и свои текущие задачи."
+                               FontSize="12"
+                               Foreground="#8C92B0"
+                               TextWrapping="Wrap"/>
+
+                    
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12">
+                        <Border Background="#181D30"
+                                CornerRadius="8"
+                                Padding="10"
+                                Width="140">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Доски"
+                                           Foreground="#C2C6DD"
+                                           FontSize="11"/>
+                                <TextBlock Text="2 активные"
+                                           Foreground="#F4F5FC"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#181D30"
+                                CornerRadius="8"
+                                Padding="10"
+                                Width="160">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Мои задачи"
+                                           Foreground="#C2C6DD"
+                                           FontSize="11"/>
+                                <TextBlock Text="в процессе и в планах"
+                                           Foreground="#F4F5FC"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            
+            <TextBlock Grid.Row="2"
+                       Text="Prototip · что будет дальше?"
+                       HorizontalAlignment="Right"
+                       Foreground="#555B77"
+                       FontSize="10"
+                       Margin="0,16,0,0"/>
+        </Grid>
+    </Grid>
+</Window>

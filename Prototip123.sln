@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Prototip123", "Prototip123\Prototip123.csproj", "{6BF2896E-243D-40F5-88D3-512AA896980F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6BF2896E-243D-40F5-88D3-512AA896980F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BF2896E-243D-40F5-88D3-512AA896980F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BF2896E-243D-40F5-88D3-512AA896980F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BF2896E-243D-40F5-88D3-512AA896980F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

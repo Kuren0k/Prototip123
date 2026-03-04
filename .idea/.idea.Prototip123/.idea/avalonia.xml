@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Prototip123/App.axaml" value="Prototip123/Prototip123.csproj" />
+        <entry key="Prototip123/Views/BoardsWindow .axaml" value="Prototip123/Prototip123.csproj" />
+        <entry key="Prototip123/Views/MainWindow.axaml" value="Prototip123/Prototip123.csproj" />
+        <entry key="Prototip123/Views/OverviewWindow.axaml" value="Prototip123/Prototip123.csproj" />
+        <entry key="Prototip123/Views/SignInWindow.axaml" value="Prototip123/Prototip123.csproj" />
+        <entry key="Prototip123/Views/TemplateWindow.axaml" value="Prototip123/Prototip123.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

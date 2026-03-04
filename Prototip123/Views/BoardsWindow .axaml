@@ -1,0 +1,61 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Prototip123.ViewModels"
+        x:Class="Prototip123.BoardsWindow"
+        Title="Prototip · Доски"
+        Width="1000"
+        Height="600"
+        x:DataType="vm:BoardsScreenViewModel">
+
+    <Grid Background="#0D1017">
+        <StackPanel Spacing="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Все доски"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="#F4F5FC"/>
+
+                <Button Grid.Column="1"
+                        Content="Назад к обзору"
+                        Command="{Binding BackCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="#3F8CFF"
+                        Padding="6,4"/>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Boards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel ItemWidth="300"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#181B23"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="0,0,12,12"
+                                Width="300">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="{Binding Title}"
+                                           Foreground="#F4F5FC"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Summary}"
+                                           Foreground="#9AA0B7"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"
+                                           MaxHeight="48"/>
+                                <TextBlock Text="{Binding Owner, StringFormat='Владелец: {0}'}"
+                                           Foreground="#7D8197"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Grid>
+</Window>
